@@ -53,11 +53,19 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Set up Gradle 9.8.1
+      - name: Use compatible Android Gradle Plugin and Kotlin versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$RUNNER_TEMP/voiceguard/VoiceGuard-Android"
+          sed -i 's/9.4.1/8.11.1/g; s/2.5.0/2.2.20/g' "$PROJECT/build.gradle.kts"
+          grep -q '8.11.1' "$PROJECT/build.gradle.kts"
+          grep -q '2.2.20' "$PROJECT/build.gradle.kts"
+
+      - name: Set up Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.8.1'
-          cache-provider: basic
+          gradle-version: '8.13'
 
       - name: Run unit tests and assemble debug APK
         shell: bash
