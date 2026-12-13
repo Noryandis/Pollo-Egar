@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/voiceguard"
-          cat voiceguard-source/part-*.txt | tr -d '\r\n\t ' | base64 --decode > "$RUNNER_TEMP/voiceguard-source.zip"
+          cat voiceguard-source/chunk00-*.txt voiceguard-source/part-00b.txt voiceguard-source/part-01.txt voiceguard-source/part-02.txt voiceguard-source/part-03.txt voiceguard-source/part-04.txt voiceguard-source/part-05.txt voiceguard-source/part-06.txt voiceguard-source/part-07.txt voiceguard-source/part-08.txt | tr -d '\r\n\t ' | base64 --decode > "$RUNNER_TEMP/voiceguard-source.zip"
           test -s "$RUNNER_TEMP/voiceguard-source.zip"
           unzip -tq "$RUNNER_TEMP/voiceguard-source.zip"
           unzip -q "$RUNNER_TEMP/voiceguard-source.zip" -d "$RUNNER_TEMP/voiceguard"
